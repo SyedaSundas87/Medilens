@@ -188,7 +188,7 @@ Aggregates all hospital data plus previously generated AI suggestions and return
 
 Handles admin approval or rejection of AI suggestions with full idempotency protection and cascading updates to the relevant hospital tables.
 
-**Security:** API key validation via `x-api-key` header (key: `hoAsB5yO7F90KXhQ`)
+**Security:** API key validation via `x-api-key` header (set your own key in n8n, never write it in this repo)
 
 **Flow:**
 1. Validates API key → returns 401 if invalid
