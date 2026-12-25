@@ -3,7 +3,9 @@ import { SymptomResponse } from '../types';
 
 // Initialize Gemini
 // Fix: Use mandatory named parameter and direct environment variable access
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+// Created on first use: the SDK throws in the browser when the key is missing,
+// and doing that at import time would stop the whole app from loading.
+const getAi = () => new GoogleGenAI({ apiKey: process.env.API_KEY });
 
 const REFUSAL_MESSAGE = "I am a symptoms checker designed to help you understand your disease and symptoms. I cannot help you with other matters.";
 
@@ -14,7 +16,7 @@ const REFUSAL_MESSAGE = "I am a symptoms checker designed to help you understand
 export const analyzeImage = async (base64Image: string, mimeType: string = 'image/jpeg'): Promise<string> => {
   try {
     // Fix: Use gemini-3-flash-preview for multimodal vision tasks
-    const response = await ai.models.generateContent({
+    const response = await getAi().models.generateContent({
       model: "gemini-3-flash-preview",
       contents: {
         parts: [
@@ -42,7 +44,7 @@ export const analyzeImage = async (base64Image: string, mimeType: string = 'imag
 export const analyzeMedicalDocument = async (base64Image: string, mimeType: string = 'image/jpeg'): Promise<string> => {
   try {
     // Fix: Use gemini-3-flash-preview for advanced vision and OCR
-    const response = await ai.models.generateContent({
+    const response = await getAi().models.generateContent({
       model: "gemini-3-flash-preview",
       contents: {
         parts: [
@@ -81,7 +83,7 @@ export const analyzeMedicalDocument = async (base64Image: string, mimeType: stri
 export const transcribeAudio = async (base64Audio: string): Promise<string> => {
   try {
     // Fix: Use gemini-3-flash-preview for audio-to-text transcription
-    const response = await ai.models.generateContent({
+    const response = await getAi().models.generateContent({
       model: "gemini-3-flash-preview",
       contents: {
         parts: [
@@ -104,7 +106,7 @@ export const transcribeAudio = async (base64Audio: string): Promise<string> => {
 export const generateFollowUpQuestions = async (symptoms: string): Promise<string[]> => {
   try {
     // Fix: Use gemini-3-flash-preview and Type.ARRAY for structured JSON output
-    const response = await ai.models.generateContent({
+    const response = await getAi().models.generateContent({
       model: "gemini-3-flash-preview",
       contents: {
         parts: [
@@ -155,7 +157,7 @@ export const generateFollowUpQuestions = async (symptoms: string): Promise<strin
 
 export const generateSpeech = async (text: string): Promise<string> => {
   try {
-    const response = await ai.models.generateContent({
+    const response = await getAi().models.generateContent({
       model: "gemini-2.5-flash-preview-tts",
       contents: { parts: [{ text }] },
       config: {

@@ -2,8 +2,6 @@
 import React, { useState } from 'react';
 import { Mic, Loader2, MessageCircle } from 'lucide-react';
 
-const API_KEY = "key_c480fd6bc970da789f48a287c04b";
-
 const VoiceBookingAgent: React.FC = () => {
   const [loading, setLoading] = useState(false);
 
@@ -18,7 +16,7 @@ const VoiceBookingAgent: React.FC = () => {
       const res = await fetch("https://api.rattleai.com/v1/agent/message", {
         method: "POST",
         headers: {
-          "Authorization": `Bearer ${API_KEY}`,
+          // The API key must be added by a server route, never in browser code.
           "Content-Type": "application/json"
         },
         body: JSON.stringify({
